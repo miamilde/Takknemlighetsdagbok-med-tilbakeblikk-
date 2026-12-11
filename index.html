@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6ecdf">
+<meta name="description" content="En personlig takknemlighetsdagbok med tilbakeblikk.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Små gleder</title>
+<style>
+:root{color-scheme:light;--ink:#394d3c;--muted:#788579;--line:#e2e8dd;--paper:#fffefa;--soft:#edf1e8;--green:#617d62}
+*{box-sizing:border-box}body{margin:0;background:#fafaf6;color:var(--ink);font:16px system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 15px env(safe-area-inset-bottom)}
+main{max-width:620px;margin:auto;padding:14px 0 28px}.hero{border-radius:22px;padding:23px;background:linear-gradient(135deg,#e2ebdd,#f3f0e5);display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}h1{font: bold 31px Georgia,serif;margin:5px 0}h2{font:24px Georgia,serif;margin:5px 0 8px}.hero p{margin:6px 0 0;color:var(--muted);font-size:14px}.hero .leaf{font-size:47px}
+nav{display:flex;gap:4px;padding:4px;border-radius:15px;background:#f0f2ec;margin-bottom:17px}nav button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:650;font-size:13px;padding:11px 5px;border-radius:11px}nav button.active{background:#e6ede2;color:#405a43}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.muted{color:var(--muted)}label{font-size:13px;font-weight:650;display:block;margin:12px 0 7px}input,textarea{width:100%;border:1px solid #dce4d8;border-radius:12px;background:white;padding:12px;color:var(--ink);font:inherit;outline:none}textarea{min-height:125px;resize:vertical}input:focus,textarea:focus{border-color:#81977c;box-shadow:0 0 0 2px #81977c22}.hint{background:var(--soft);border-radius:13px;padding:13px;margin:13px 0}.hint p{font-size:13px;margin:7px 0}.hint ul{list-style:none;padding:0;margin:8px 0;font-size:14px}.hint li{margin:7px 0}.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:650;font-size:14px;cursor:pointer}.primary{background:var(--green);color:white}.soft{background:#eaf0e6;color:#405a43}.full{width:100%;margin-top:14px}.status{text-align:center;font-size:13px;color:var(--muted);min-height:20px;margin-top:9px}.small{font-size:12px}.entry{display:block;width:100%;text-align:left;padding:13px 0;border:0;border-bottom:1px solid #e9eee6;background:none;color:inherit}.entry:last-child{border:0}.entry strong{font-size:14px}.entry p{font-size:13px;color:var(--muted);margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.memory-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0}.memory-card .body{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.memory-card h3{font: bold 17px Georgia,serif;margin:13px 0 6px}.memory-card button{border:0;background:none;padding:12px 0 0;text-decoration:underline;color:var(--muted)}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tools button{flex:1}.hidden{display:none!important}.foot{text-align:center;font-size:12px;color:var(--muted);margin:22px 0 4px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div><div class="eyebrow">En dag om gangen</div><h1>Små gleder</h1><p>Samle på det som betyr noe.</p></div><div class="leaf" aria-hidden="true">🌿</div></header>
+<nav aria-label="Hovedmeny"><button class="active" data-tab="write">✍️ Skriv</button><button data-tab="memory">♡ Tilbakeblikk</button><button data-tab="archive">☷ Dagbok</button></nav>
+<section id="write">
+ <div class="flexline"><div class="eyebrow">Dagens side</div><h2 id="date-label"></h2></div>
+ <div class="panel">
+  <label for="date">Dato</label><input type="date" id="date">
+  <h2 style="margin-top:22px">Dagens takknemlighet ♡</h2><p class="muted small">Hva er du takknemlig for i dag?</p>
+  <aside class="hint"><strong style="font-size:14px">🌿 En liten huskeliste for ekte takknemlighet</strong><ul><li>♡ Hvem er jeg takknemlig for?</li><li>♡ Hva gjorde personen helt konkret?</li><li>♡ Hvordan påvirket det meg?</li></ul><p class="muted"><em>Dette er en hjelp til å kjenne etter. Du trenger ikke svare punkt for punkt.</em></p></aside>
+  <label for="gratitude">Min takknemlighet</label><textarea id="gratitude" maxlength="10000" placeholder="Jeg er takknemlig for ...&#10;&#10;Ta deg tid til å kjenne etter."></textarea>
+  <h2 style="margin-top:23px">Dagens fine minne ✨</h2><p class="muted small">Et øyeblikk fra dagen jeg ønsker å huske.</p>
+  <label for="moment">Jeg vil huske ...</label><textarea id="moment" maxlength="10000" placeholder="Et lite eller stort øyeblikk fra dagen ..."></textarea>
+  <button class="btn primary full" id="save">Lagre dagens side ♡</button><div class="status" id="status" role="status"></div>
+ </div>
+ <div class="panel" style="background:#f0f2e9"><strong style="font-size:14px">En liten påminnelse 🌼</strong><p class="muted small">Det er ikke størrelsen på det som skjer, men betydningen det har for deg.</p></div>
+</section>
+<section id="memory" class="hidden">
+ <div class="eyebrow">Et gjensyn med livet</div><h2>På denne dagen ♡</h2><p class="muted small">Hva var du takknemlig for? Hvilke øyeblikk ville du huske?</p>
+ <div class="panel"><label for="memory-date">Velg dato</label><input type="date" id="memory-date"></div><div id="memory-results"></div>
+</section>
+<section id="archive" class="hidden">
+ <div class="eyebrow">Alle sidene dine</div><h2>Dagboken min</h2>
+ <div class="panel"><input id="search" placeholder="Søk etter et ord eller en person ..."><div class="tools"><button class="btn soft" id="export">Eksporter sikkerhetskopi</button><button class="btn soft" id="import-btn">Gjenopprett sikkerhetskopi</button></div><input type="file" id="import-file" accept="application/json,.json" class="hidden"><p class="muted small" id="count" style="margin-bottom:0">0 innlegg</p></div>
+ <div class="panel" id="list"></div><p class="muted small">Velg en dag for å lese eller redigere den.</p>
+</section>
+<footer class="foot">Ta vare på de små øyeblikkene ♡<br>Dagboken lagres på denne enheten.</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='sma-gleder-journal-v3';
+let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'});
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}};
+function loadDate(d){$('date').value=d;$('date-label').textContent=fmt(d);let e=data[d]||{};$('gratitude').value=e.gratitude||'';$('moment').value=e.moment||'';$('status').textContent=data[d]?'Du har skrevet denne dagen før. Du kan redigere innlegget.':''}
+function tab(n){['write','memory','archive'].forEach(t=>{$(t).classList.toggle('hidden',t!==n);document.querySelector(`[data-tab="${t}"]`).classList.toggle('active',t===n)});if(n==='memory')renderMemory();if(n==='archive')renderArchive()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+$('date').addEventListener('change',()=>{if($('date').value)loadDate($('date').value)});
+$('save').addEventListener('click',()=>{let d=$('date').value;if(!d){$('status').textContent='Velg en dato først.';return}let gratitude=$('gratitude').value.trim(),moment=$('moment').value.trim();if(!gratitude&&!moment){$('status').textContent='Skriv gjerne noe du ønsker å ta vare på.';return}data[d]={gratitude,moment,updated:new Date().toISOString()};$('status').textContent=persist()?'Dagens side er lagret. Ta vare på dette øyeblikket ♡':'Kunne ikke lagre. Eksporter eventuelle innlegg og prøv igjen.'});
+$('memory-date').value=today();$('memory-date').addEventListener('change',renderMemory);
+function renderMemory(){let d=$('memory-date').value||today(),md=d.slice(5),keys=Object.keys(data).filter(k=>k.slice(5)===md&&k<d).sort((a,b)=>b.localeCompare(a));let box=$('memory-results');if(!keys.length){box.innerHTML='<div class="panel" style="text-align:center;padding:30px 15px"><div style="font-size:38px">🌱</div><strong>Her skal minnene vokse</strong><p class="muted small">Når du har skrevet på denne datoen tidligere år, vil de dukke opp her.</p></div>';return}box.innerHTML=keys.map(k=>{let e=data[k];return `<article class="memory-card"><div class="eyebrow">${esc(fmt(k))}</div>${e.gratitude?`<h3>♡ Dagens takknemlighet</h3><div class="body">${esc(e.gratitude)}</div>`:''}${e.moment?`<h3>✨ Dagens fine minne</h3><div class="body">${esc(e.moment)}</div>`:''}<button data-edit="${esc(k)}">Åpne denne dagen</button></article>`}).join('');box.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{tab('write');loadDate(b.dataset.edit)}))}
+function renderArchive(){let q=$('search').value.toLocaleLowerCase('nb-NO'),keys=Object.keys(data).sort((a,b)=>b.localeCompare(a)).filter(k=>(k+' '+(data[k].gratitude||'')+' '+(data[k].moment||'')).toLocaleLowerCase('nb-NO').includes(q));$('count').textContent=Object.keys(data).length+' innlegg';$('list').innerHTML=keys.length?keys.map(k=>{let e=data[k],summary=e.gratitude||e.moment||'';return `<button class="entry" data-edit="${esc(k)}"><strong>${esc(fmt(k))}</strong><p>${esc(summary.slice(0,145))}${summary.length>145?'…':''}</p>${e.moment?'<span class="small" style="color:#70856c">✨ Har et eget minne</span>':''}</button>`}).join(''):'<div class="muted small" style="text-align:center;padding:25px">Her vil dagene dine samles ♡</div>'; $('list').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{tab('write');loadDate(b.dataset.edit)}))}
+$('search').addEventListener('input',renderArchive);
+$('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sma-gleder-sikkerhetskopi.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('import-btn').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let imported=JSON.parse(await f.text());if(!imported||typeof imported!=='object'||Array.isArray(imported))throw Error();if(!confirm('Gjenopprette sikkerhetskopien? Datoer med samme dato vil bli erstattet.'))return;data={...data,...imported};if(!persist())throw Error();renderArchive();alert('Sikkerhetskopien er gjenopprettet.')}catch(err){alert('Filen kunne ikke leses som en Små gleder-sikkerhetskopi.')}finally{e.target.value=''}});
+loadDate(today());
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
